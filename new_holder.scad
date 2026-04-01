@@ -325,7 +325,7 @@ difference() {
 }
 
 
-brush_holder();
+//brush_holder();
 // when printed the vertical dimension is a little longer
 //
 //  push_holder();
@@ -424,5 +424,3 @@ brush_holder();
 
 
 
-
- you 

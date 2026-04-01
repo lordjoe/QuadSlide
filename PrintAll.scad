@@ -24,12 +24,12 @@ use <new_holder.scad>;
 use <wristbrace.scad>;
 
 // ── Selection ─────────────────────────────────────────────────────────────────
-print_all           = false;
+print_all           = true;
 
 print_slide_holder  = false;
 print_attach        = false;
 print_holder_plate  = false;
-print_brush_holder  = true;
+print_brush_holder  = false;
 print_fork_holder   = false;
 print_push_holder   = false;
 print_knife_holder  = false;

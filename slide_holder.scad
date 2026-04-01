@@ -112,21 +112,21 @@ module approach() {
 // The lip slides into the lower cavity of slide_holder(); the neck passes
 // through the narrow upper passage; the base sits below the plate surface.
 // Magnet is recessed into the top of the lip for snap-detent at the locked position.
-module slide_attach() {
+module slide_attach(height = bottom_height) {
     difference() {
         union() {
             // Base (bottom body) — sits proud of mounting surface
             translate([-width/2, -depth/2, 0])
-                roundedcube([width, depth, bottom_height]);
+                roundedcube([width, depth, height + 0.5]);
             // Neck — narrowed on all four sides; rides in the slot passage
-            translate([-(width/2 - indent), -(depth/2 - indent), bottom_height])
+            translate([-(width/2 - indent), -(depth/2 - indent), height])
                 roundedcube([width - 2*indent, depth - 2*indent, gap]);
             // Lip (top flange) — full width again; captured under slot ceiling
-            translate([-width/2, -depth/2, bottom_height + gap])
+            translate([-width/2, -depth/2, height + gap])
                 roundedcube([width, depth, lip_height]);
         }
         // Magnet pocket at top of lip (flush or very slightly recessed)
-        translate([0, 0, bottom_height + gap + lip_height - magnet_height])
+        translate([0, 0, height + gap + lip_height - magnet_height])
             magnets();
     }
 }
