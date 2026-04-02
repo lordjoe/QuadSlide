@@ -25,10 +25,10 @@ include <roundedcube.scad>;
 //   3. Surface       : solid plate top
 width  = 19.8 ;       // overall width of the slide_attach flange and slot
 depth  = width;       // depth equals width (square cross-section)
-gap    = 2.5;         // neck zone height — also the travel clearance
+gap    = 2.8;         // neck zone height — also the travel clearance
 indent = 2;           // how much narrower the neck is vs the flange, per side
 bottom_height = 6;    // height of the base body below the neck on slide_attach
-lip_height = 4;       // flange thickness on slide_attach = lower cavity height in slot
+lip_height = 3.5;       // flange thickness on slide_attach = lower cavity height in slot
 
 magnet_diameter = 8;   // 8mm dia × 2.8mm N52 disc magnet
 magnet_height = 2.8;
@@ -117,10 +117,10 @@ module slide_attach(height = bottom_height) {
         union() {
             // Base (bottom body) — sits proud of mounting surface
             translate([-width/2, -depth/2, 0])
-                roundedcube([width, depth, height + 0.5]);
+                cube([width, depth, height + 0.5]);
             // Neck — narrowed on all four sides; rides in the slot passage
             translate([-(width/2 - indent), -(depth/2 - indent), height])
-                roundedcube([width - 2*indent, depth - 2*indent, gap]);
+                cube([width - 2*indent, depth - 2*indent, gap]);
             // Lip (top flange) — full width again; captured under slot ceiling
             translate([-width/2, -depth/2, height + gap])
                 roundedcube([width, depth, lip_height]);
@@ -198,24 +198,24 @@ module slide_holder6 () {
 
 // Four #6 screw holes for mounting slide_holder() to a surface.
 // Positioned at fractional offsets from the plate corners.
-module screw_holes() {
+module screw_holes(size = "#6") {
     frac = 0.15;
     frac2 = 0.1;
-    screw_len = plate_thick;
+       screw_len = plate_thick + 5;
        translate([-0.5 * plate_width,0,0])
     union() {
         translate([frac * plate_width,frac2 * plate_depth,0])
             rotate([0,0,0]) 
-                     screw("#6",  length =screw_len );
+                     screw(size,  length =screw_len );
        translate([frac * plate_width,(1 - frac2) * plate_depth,0])
             rotate([0,0,0]) 
-                     screw("#6",  length =screw_len );
+                     screw(size,  length =screw_len );
        translate([(1 -frac) * plate_width,frac2 * plate_depth,0])
             rotate([0,0,0]) 
-                     screw("#6",  length =screw_len );
+                     screw(size,  length =screw_len );
        translate([(1 -frac) * plate_width,(1 - frac2) * plate_depth,0])
             rotate([0,0,0]) 
-                     screw("#6",  length =screw_len );
+                     screw(size,  length =screw_len );
  
     }
 }
@@ -223,19 +223,19 @@ module screw_holes() {
 
 
 // Step 7: subtract mounting screw holes.
-module slide_holder7 () {
+module slide_holder7 (size = "#6") {
     difference() {
         slide_holder6();
-        screw_holes();
+        screw_holes(size);
     }
 }
 
 // PRINTABLE PART — final female receiver plate. ← FINAL
 // Complete T-slot receiver with approach ramp, lock pocket, magnet, and mounting holes.
 // Print flat (Z up). Pair with slide_attach() on the tool holder.
-module slide_holder () {
+module slide_holder (size = "#6") {
     difference() {
-        slide_holder7();
+        slide_holder7(size);
         // Approach ramp — funnel at the -Y entry end to guide slide_attach in.
         translate([0, -y_stop * 0.05 , z_bot ])
             approach();
@@ -244,13 +244,14 @@ module slide_holder () {
 
 // PRINTABLE PART — male slide attachment piece. ← FINAL
 // Glue or screw to the back of a tool holder, then slide into slide_holder().
-module attach_print() {
-    slide_attach();
+module attach_print(size = "#6") {
+    slide_attach(size);
 }
 
+slide_holder("m2");
 do_print = false;
 if(do_print)  {
-    attach_print();
+    attach_print("m2");
     translate([plate_width + 5, 0, 0])
         slide_holder();
 }

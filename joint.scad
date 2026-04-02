@@ -14,7 +14,7 @@ anglea = 120;
 
 // 1. THE BOTTOM HALF
 module joint_bottomX() {
-    oversize = 1.04;
+    oversize = 1.12;
     difference() {
         union() {
             cylinder(h=joint_h, r=outer_r);

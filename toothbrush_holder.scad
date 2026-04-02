@@ -26,7 +26,7 @@ module brush_holder() {
         union() {
            translate([-cube_size / 2,-cube_size / 2  ,0])
                 roundedcube( [cube_size ,cube_size ,holder_length], radius = holder_diameter / 4 );
-            translate([0, 2 + bottom_height + gap,0.52 * holder_length ])
+            translate([0, 3 + bottom_height + gap,0.52 * holder_length ])
                 rotate([ -90, 90,0]) {
             
                 joint_top();
@@ -35,7 +35,7 @@ module brush_holder() {
        }  
           translate([-cube_size * 0.0 ,-cube_size * 1.500,cube_size])
                   rotate([ -90, 90,0]) 
-             cylinder(d = 8, h = 2 * cube_size);
+             cylinder(d = 10, h = 2 * cube_size);
        
        translate([-cube_size * 0.0,0  ,0])
                 cylinder(d = brush_diameter, h = 100);
@@ -65,6 +65,7 @@ module brush_holder() {
 
 
 module brush_attach() {
+    scale([1,1,0.98])
     union() {
         rotate([180,0,0])
          slide_attach(height = 2);
@@ -154,9 +155,7 @@ module button_on() {
         }
 }
 
-
-brush_attach();
+//brush_attach();
 
 //button_on();
-//brush_rest();
-// brush_holder();
+brush_holder();
