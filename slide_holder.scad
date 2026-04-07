@@ -248,10 +248,10 @@ module attach_print(size = "#6") {
     slide_attach(size);
 }
 
-slide_holder("m2");
+slide_holder("m3");
 do_print = false;
 if(do_print)  {
-    attach_print("m2");
+    attach_print("m3");
     translate([plate_width + 5, 0, 0])
         slide_holder();
 }

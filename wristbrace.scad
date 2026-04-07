@@ -96,12 +96,11 @@ module whole_brace  () {
     }
 }
 
-module hole_cutout() {
+module hole_cutout(d1 = 4) {
     h1 = 10;
     h2 = 3;
     h3 = 20;
-    d1 = 4;
-   d2 = 7;
+    d2 = 7;
     rotate([90,0,0])
     union() {
         cylinder(d= d1, h = h1, $fn=30);
@@ -112,22 +111,22 @@ module hole_cutout() {
     }
 }    
 
-module atCorners(width,depth,insetw  ) {
+module atCorners(width,depth,insetw ,d1= 4 ) {
     insetd = insetw;
     union() {
     translate([width *  insetw ,0 ,depth *  insetd ])
-        hole_cutout();
+        hole_cutout(d1);
     translate([width *   insetw ,0 ,depth * (1- insetd) ] )
-       hole_cutout();
+       hole_cutout(d1);
     translate([width * (1- insetw),0  ,depth *   insetd  ])
-       hole_cutout();
+       hole_cutout(d1);
     translate([width * (1- insetw) ,0 ,depth * (1- insetd) ])
-       hole_cutout();
+       hole_cutout(d1);
     }
 }
 
 // final
-module holder_plate()
+module holder_plate(d1 = 4)
 {
     holder_height = 10;
     difference(){
@@ -138,7 +137,7 @@ module holder_plate()
         rotate([  -90, 0,0])
         
      translate([0,8,0])
-        atCorners(plate_depth,plate_width,0.12);
+        atCorners(plate_depth,plate_width,0.12,d1);
    }
         
 }
@@ -164,8 +163,8 @@ module brace() {
     }
 }
 
-
-holder_plate();
+translate([29,0,0])
+holder_plate(d1=2.5);
 //brace();
  
  
