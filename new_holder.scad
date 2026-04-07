@@ -116,21 +116,21 @@ module brush_holder (  ) {
         translate([-holder_diameter * 0.0,0  ,0])
                 cylinder(d = 17, h = 100);
  
-        rotate([ 0, 0,degrees]) {
+        rotate([ 0, 0, 0]) {   // brush is round — no slot rotation needed
             // holder screw and head
             translate([0,xdist ,ydist])
-                rotate([90,0,0]) 
+                rotate([90,0,0])
                     screw("#8",  length =outer_diameter );
            translate([0,screw_head_inset + xdist ,ydist])
-                rotate([90,0,0]) 
+                rotate([90,0,0])
                       cylinder( d = screw_head_d, h =   10, $fn = 100);
 
           // holder screw and head
              translate([0,xdist ,  holder_length - ydist])
-                rotate([90,0,0]) 
+                rotate([90,0,0])
                      screw("#8",  length =outer_diameter );
             translate([0,screw_head_inset + xdist ,   holder_length - ydist])
-                rotate([90,0,0]) 
+                rotate([90,0,0])
                     cylinder( d = screw_head_d, h =   10, $fn = 100);
         }
      }
@@ -258,6 +258,7 @@ module atCorners(width,depth,insetw  ) {
 }
 
 
+// final
 module new_rest() {
     height = 20;
     width = 50;
@@ -279,7 +280,8 @@ module new_rest() {
         }
 }
 
- module fork_rest() {
+// final
+module fork_rest() {
      width = rest_width;
      height = rest_height;
      end_width = 4;

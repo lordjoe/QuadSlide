@@ -71,7 +71,7 @@ module whole_brace1() {
     sweep();
     translate([0,-brace_height /2,0])
        brace_end();
-    translate([length,-brace_height * 0.5,,0])
+    translate([length,-brace_height * 0.5,0])
        brace_end();
     }
 }
@@ -163,8 +163,8 @@ module brace() {
     }
 }
 
-translate([29,0,0])
-holder_plate(d1=2.5);
+//translate([29,0,0])
+//holder_plate(d1=2.5);
 //brace();
  
  

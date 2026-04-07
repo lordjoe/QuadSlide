@@ -10,9 +10,10 @@ sides = 25;
 cube_size = brush_diameter + 4;
 
 
-// final
-// piece with hols for ousher and threaded holes for screws to hold a brush
-module brush_holder() {
+// final — renamed toothbrush_body() to avoid conflict with new_holder.scad::brush_holder()
+// Rounded-square body for an electric toothbrush; bore matches brush_diameter.
+// Companion pieces: brush_attach() (slide neck), brush_rest() (cradle), button_on() (cap).
+module toothbrush_body() {
         scale([1,1,0.98]) {
      width = 15;
      inner_diameter = brush_diameter + 2; 
@@ -64,6 +65,7 @@ module brush_holder() {
 }
 
 
+// final — male slide neck + hirth joint bottom; glues to the back of toothbrush_body().
 module brush_attach() {
     scale([1,1,0.98])
     union() {
@@ -75,6 +77,7 @@ module brush_attach() {
 
 
 
+// final — storage cradle that the toothbrush_body() rests in when not mounted on the slide.
 module brush_rest() {
     height = 20;
     width = cube_size +  28;
@@ -135,6 +138,7 @@ module button_onX() {
     
 }
 
+// final — base tray with an upward-projecting barrel that presses the toothbrush power button.
 module button_on() {
     height = 20;
     width = cube_size +  20;
@@ -156,6 +160,5 @@ module button_on() {
 }
 
 //brush_attach();
-
 //button_on();
-brush_holder();
+//toothbrush_body();
