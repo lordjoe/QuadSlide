@@ -96,7 +96,7 @@ module holder_with_holes2(degrees,scale_factor) {
 // final
 // piece with hols for ousher and threaded holes for screws to hold a brush
 module brush_holder (  ) {
-        scale([1,1,0.98]) {
+      scale([1,1,0.98]) {
 
     xdist = holder_length /2;
     ydist = holder_length /4;
@@ -281,6 +281,28 @@ module new_rest() {
 }
 
 // final
+module brush_rest() {
+    height = 28;
+    width = 50;
+    depth = 80;
+    cut_factor = 0.8;
+    difference() {
+        roundedcube([width,depth,height]);
+        translate([holder_length * 0.4,depth * 0.9,height * 0.8 ])
+            rotate([ 90,0,0]) 
+             scale([1.01,1.01,1.01])
+                  holder(0,holder_minimum_height / holder_diameter);
+        translate([ width * 0.27,-40, 0.8 * height])
+            cube([cut_factor * holder_diameter,2* holder_length,  0.3 * holder_diameter]);
+       translate([ width * 0.40,-40, 1.3 * height])
+        rotate([0,90,0])
+            cube([cut_factor * holder_diameter,2* holder_length,  0.3 * holder_diameter]);
+        rotate([-90,0,0])
+            atCorners(width,depth,0.15  );  
+        }
+}
+
+// final
 module fork_rest() {
      width = rest_width;
      height = rest_height;
@@ -327,11 +349,14 @@ difference() {
 }
 
 
-//brush_holder();
+// brush_holder();
+brush_rest();
 // when printed the vertical dimension is a little longer
 //
 //  push_holder();
+ //new_rest();
 
+//knife_holder();
 
 
 
