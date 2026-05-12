@@ -245,13 +245,14 @@ module slide_holder (size = "#6") {
 // PRINTABLE PART — male slide attachment piece. ← FINAL
 // Glue or screw to the back of a tool holder, then slide into slide_holder().
 module attach_print(size = "#6") {
-    slide_attach(size);
+    slide_attach(bottom_height);
 }
 
 //slide_holder("m3");
-//do_print = false;
-//if(do_print)  {
-//    attach_print("m3");
-//    translate([plate_width + 5, 0, 0])
-//        slide_holder();
-//}
+ do_print = false;
+ if(do_print)  {
+     attach_print("m3");
+     translate([plate_width + 5, 0, 0])
+         slide_holder();
+ }
+ 

@@ -165,7 +165,7 @@ module holder_with_holes (degrees,scale_factor) {
      }
 }
 
-// piece with hols for ousher and threaded holes for screws to hold fork
+// piece with holes for ousher and threaded holes for screws to hold fork
 
 
 // final
@@ -232,7 +232,7 @@ module hole_cutout() {
     h2 = 3;    // taper transition length
     h3 = 20;   // head pocket depth (oversized to ensure full clearance)
     d1 = 4;    // shaft diameter
-    d2 = 7;    // head pocket diameter
+    d2 = 9;    // head pocket diameter
     rotate([90,0,0])
     union() {
         cylinder(d= d1, h = h1, $fn=30);
@@ -350,7 +350,7 @@ difference() {
 
 
 // brush_holder();
-brush_rest();
+//brush_rest();
 // when printed the vertical dimension is a little longer
 //
 //  push_holder();

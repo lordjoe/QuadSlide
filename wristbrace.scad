@@ -1,6 +1,7 @@
 include <common_params.scad>;
 include <geom_helpers.scad>;
 include <slide_holder.scad>;
+include <joint.scad>;
 // ============================================
 // wristbrace.scad
 // Two printable parts:
@@ -19,6 +20,7 @@ brace_width = 80;
 brace_height = 12;
 strap_height = 3;
 strap_width = 30;
+angle = 6;
 
 // ---- Parameters ----
 cube_size = [6, brace_height, brace_width];   // size of swept cube
@@ -96,11 +98,10 @@ module whole_brace  () {
     }
 }
 
-module hole_cutout(d1 = 4) {
+module hole_cutout(d2 = 7,d1 = 4) {
     h1 = 10;
     h2 = 3;
     h3 = 20;
-    d2 = 7;
     rotate([90,0,0])
     union() {
         cylinder(d= d1, h = h1, $fn=30);
@@ -111,17 +112,17 @@ module hole_cutout(d1 = 4) {
     }
 }    
 
-module atCorners(width,depth,insetw ,d1= 4 ) {
+module atCorners(width,depth,insetw ,d1= 4,d2  = 7 ) {
     insetd = insetw;
     union() {
-    translate([width *  insetw ,0 ,depth *  insetd ])
-        hole_cutout(d1);
-    translate([width *   insetw ,0 ,depth * (1- insetd) ] )
-       hole_cutout(d1);
-    translate([width * (1- insetw),0  ,depth *   insetd  ])
-       hole_cutout(d1);
-    translate([width * (1- insetw) ,0 ,depth * (1- insetd) ])
-       hole_cutout(d1);
+        translate([width *  insetw ,0 ,depth *  insetd ])
+            hole_cutout(d2,d1);
+        translate([width *   insetw ,0 ,depth * (1- insetd) ] )
+           hole_cutout(d2,d1);
+        translate([width * (1- insetw),0  ,depth *   insetd  ])
+           hole_cutout(d2,d1);
+        translate([width * (1- insetw) ,0 ,depth * (1- insetd) ])
+           hole_cutout(d2,d1);
     }
 }
 
@@ -137,9 +138,73 @@ module holder_plate(d1 = 4)
         rotate([  -90, 0,0])
         
      translate([0,8,0])
-        atCorners(plate_depth,plate_width,0.12,d1);
-   }
+        atCorners(plate_depth,plate_width,0.12,d1,d1);
+   }        
+}
+
+// 2. THE TOP HALF — teeth up (same as bottom), flat face at bottom, screw enters from bottom
+module joint_topX() {
+    nteeth = 16;
+    difference() {
+        union() {
+            cylinder(h=joint_h, r=outer_r);
+            // Teeth point UP, same orientation as joint_bottom
+            translate([0, 0, joint_h])
+                hirth(n=nteeth, or=outer_r, ir=inner_r, tooth_angle=anglea);
+
+            // Attached Arm
+          //  translate([outer_r, -5, 0]) cube([40, 10, joint_h]);
+        }
+
+        // Clearance hole for screw shaft through full height
+       // cylinder(h=joint_h + 10, r=2.7, center=true);
+
+        // Flat head countersink on the flat (bottom) face — screw enters from here
+     }
+}
+module holder_receiver(d1 = 2) {
+    difference() {
+    union() {
+        holder_plate(d1);
+        translate([ plate_depth /2 + + outer_r * 0, plate_width /2 + outer_r * 0,2])
+               rotate([  -10, 0,0]) 
+                    joint_topX();
+    }
+        translate([plate_depth /2 + + outer_r * 0, plate_width /2 + outer_r * 0,-1])
+            rotate([180-angle, 0, 0])
+                screw_hole("M5", head="flat", l=joint_h + 15, anchor=TOP);
+    }
+
+}
+
+
+// 1. THE BOTTOM HALF
+module joint_bottomX() {
+     nteeth = 16;
+   oversize = 1.12;
+    difference() {
+        union() {
+            cylinder(h=joint_h, r=outer_r);
+            // Move teeth to sit on top of the base. 
+            // hirth() is the confirmed module in joiners.scad
+            translate([0, 0, joint_h])
+                hirth(n=nteeth, or=outer_r, ir=inner_r , tooth_angle = anglea);
+        }
         
+        // Printed M5 threads — screw drives directly into bottom
+        translate([0, 0, joint_h + 0.01])
+               scale([oversize,oversize,1])
+           screw("M5",   l=joint_h + 4, anchor=TOP);
+    }
+}
+
+module slide_receiver() {
+    union() {
+         slide_holder();
+        translate([  0, plate_width /2 + outer_r * 0,2])
+               rotate([ 180 - angle, 0,0]) 
+                    joint_bottomX();
+   }
 }
 
 
@@ -163,8 +228,10 @@ module brace() {
     }
 }
 
-//translate([29,0,0])
+ translate([0,50,plate_width /2])
+rotate([  0,-90, 0])
+  slide_receiver(); 
+
 //holder_plate(d1=2.5);
-//brace();
- 
- 
+holder_receiver(); 
+//slide_receiver(); 
